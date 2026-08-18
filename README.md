@@ -18,7 +18,3 @@ Sistema local para consulta e gerenciamento de cadastros, com interface web e se
 2. Mantenha os arquivos na estrutura original.
 3. Execute `Abrir_Sistema.bat`.
 4. Siga as instruções exibidas pelo sistema.
-
-## Observação
-
-Este repositório preserva os arquivos e o funcionamento do projeto original. Antes de tornar o repositório público, verifique se `cadastros.txt` contém dados pessoais ou informações que não devem ser publicadas.
