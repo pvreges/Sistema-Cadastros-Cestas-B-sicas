@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastro de Beneficiários</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">CB</div>
+    <div>
+      <h1>Cadastro de Beneficiários</h1>
+      <p>Controle local de atendimentos</p>
+    </div>
+    <div class="counter"><strong id="totalCount">0</strong><span>cadastros</span></div>
+  </header>
+
+  <main class="workspace">
+    <section class="form-panel" aria-labelledby="formTitle">
+      <div class="section-heading">
+        <div><span class="eyebrow">NOVO REGISTRO</span><h2 id="formTitle">Dados do beneficiário</h2></div>
+        <button id="cancelEdit" class="button subtle hidden" type="button">Cancelar edição</button>
+      </div>
+
+      <form id="registerForm" autocomplete="off">
+        <label class="field full"><span>Nome completo</span><input id="name" maxlength="120" placeholder="Digite o nome completo" autofocus></label>
+
+        <fieldset class="field full">
+          <legend>Tipo de documento</legend>
+          <div class="segmented" id="documentTypes">
+            <label><input type="radio" name="documentType" value="CPF" checked><span>CPF</span></label>
+            <label><input type="radio" name="documentType" value="RG"><span>RG</span></label>
+            <label><input type="radio" name="documentType" value="NIS"><span>NIS</span></label>
+            <label><input type="radio" name="documentType" value="AUSENTE"><span>Ausente / Inválido</span></label>
+          </div>
+        </fieldset>
+
+        <label class="field full" id="documentField"><span id="documentLabel">Número do CPF</span><input id="document" inputmode="numeric" placeholder="000.000.000-00"></label>
+
+        <div class="phone-row">
+          <label class="field ddd"><span>DDD</span><input id="ddd" inputmode="numeric" maxlength="2" placeholder="62"></label>
+          <label class="field phone"><span>Telefone</span><input id="phone" inputmode="numeric" placeholder="99999-9999"></label>
+        </div>
+        <label class="check-row"><input type="checkbox" id="phoneMissing"><span>Sem número de telefone</span></label>
+
+        <div class="last-record" id="lastRecord">Nenhum cadastro feito nesta sessão.</div>
+        <button class="button primary" id="saveButton" type="submit"><span class="button-icon">✓</span><span>Salvar cadastro</span></button>
+      </form>
+    </section>
+
+    <aside class="side-panel">
+      <div class="side-intro"><span class="eyebrow">CONSULTA RÁPIDA</span><h2>Localizar cadastro</h2></div>
+      <div class="search-modes segmented compact">
+        <label><input type="radio" name="searchType" value="name" checked><span>Nome</span></label>
+        <label><input type="radio" name="searchType" value="cpf"><span>CPF</span></label>
+        <label><input type="radio" name="searchType" value="id"><span>Nº cadastro</span></label>
+      </div>
+      <div class="search-box"><span>⌕</span><input id="search" placeholder="Digite para consultar"></div>
+      <button class="button secondary" id="listAll" type="button">Listar todas as pessoas</button>
+
+      <div class="tip"><strong>Arquivo local</strong><p>Os dados ficam salvos na mesma pasta do sistema.</p></div>
+      <div class="watermark">made by: Paulo Vitor</div>
+    </aside>
+  </main>
+
+  <section class="results hidden" id="resultsSection">
+    <div class="results-head"><div><span class="eyebrow">REGISTROS</span><h2 id="resultsTitle">Pessoas cadastradas</h2></div><button class="icon-button" id="closeResults" title="Fechar lista" aria-label="Fechar lista">×</button></div>
+    <div class="table-wrap"><table><thead><tr><th>Nº</th><th>Nome completo</th><th>Documento</th><th>Telefone</th><th>Data e hora</th><th class="actions-head">Ações</th></tr></thead><tbody id="resultsBody"></tbody></table></div>
+    <div id="emptyResults" class="empty hidden">Nenhum cadastro encontrado.</div>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

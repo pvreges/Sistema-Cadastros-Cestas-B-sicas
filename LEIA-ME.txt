@@ -1,0 +1,19 @@
+SISTEMA DE CADASTRO DE BENEFICIARIOS
+
+COMO ABRIR
+1. De dois cliques em Abrir_Sistema.bat.
+2. Aguarde o sistema abrir no navegador.
+3. Mantenha a janela preta aberta durante o uso.
+4. Para encerrar, feche a janela preta.
+
+ONDE FICAM OS DADOS
+Todos os registros ficam no arquivo cadastros.txt desta pasta.
+Para enviar o sistema a outra pessoa, envie a pasta Sistema_Cadastro_Local inteira.
+
+CUIDADOS IMPORTANTES
+- Nao renomeie nem retire os arquivos internos da pasta.
+- Evite abrir o sistema duas vezes ao mesmo tempo.
+- Faca uma copia de seguranca do cadastros.txt periodicamente.
+- O sistema funciona localmente e nao precisa de internet.
+
+made by: Paulo Vitor
